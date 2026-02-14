@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>siempremiaeliana.com ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:black;color:white;overflow-x:hidden}
+
+#loginScreen{
+position:fixed;width:100%;height:100vh;
+background:linear-gradient(135deg,#000000,#1a001f,#330033);
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;z-index:10;text-align:center}
+
+#loginScreen h2{font-family:'Great Vibes',cursive;font-size:3rem;margin-bottom:20px}
+
+#passwordInput{padding:12px 20px;border-radius:30px;border:none;outline:none;font-size:1rem;margin-bottom:15px}
+
+#loginBtn{padding:10px 25px;border:none;border-radius:30px;background:#ff4d6d;color:white;font-weight:600;cursor:pointer;transition:0.3s}
+#loginBtn:hover{background:#ff758f}
+
+.hidden{display:none}
+
+.stars{position:fixed;width:100%;height:100%;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 2s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+
+.container{text-align:center;z-index:2;max-width:900px;padding:20px;position:relative}
+
+h1{font-family:'Great Vibes',cursive;font-size:3.5rem;margin-bottom:10px;animation:fadeIn 2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+.subtitle{margin-bottom:30px;font-size:1.2rem}
+
+.envelope-wrapper{width:320px;height:220px;margin:0 auto 40px;perspective:1000px;cursor:pointer}
+.envelope{position:relative;width:100%;height:100%;background:#ff4d6d;border-radius:10px}
+.flap{position:absolute;width:100%;height:100%;background:#ff758f;clip-path:polygon(0 0,50% 60%,100% 0);transform-origin:top;transition:1s}
+.letter{position:absolute;width:90%;height:85%;background:white;top:100%;left:5%;border-radius:10px;padding:20px;color:#c9184a;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:1s}
+.open .flap{transform:rotateX(180deg)}
+.open .letter{top:10%}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:20px}
+.gallery img{width:100%;border-radius:20px;box-shadow:0 10px 25px rgba(255,255,255,0.3);transition:transform 0.5s}
+.gallery img:hover{transform:scale(1.05)}
+
+.heart{position:fixed;bottom:-20px;font-size:20px;animation:floatUp linear infinite;opacity:0.6}
+@keyframes floatUp{from{transform:translateY(0)}to{transform:translateY(-110vh)}}
+
+audio{margin-top:30px}
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+<h2>siempremiaeliana.com ❤️</h2>
+<input type="password" id="passwordInput" placeholder="Ingresa la contraseña">
+<button id="loginBtn" onclick="checkPassword()">Entrar</button>
+<p id="error" style="color:#ff8fab;margin-top:10px"></p>
+</div>
+
+<div class="stars" id="stars"></div>
+
+<div class="container hidden" id="mainContent">
+<h1>Te amo demasiado mi amor</h1>
+<div class="subtitle">Siempre mía ❤️<br>Para Eliana Román De Nicolás Mendoza</div>
+
+<div class="envelope-wrapper" onclick="openLetter(this)">
+<div class="envelope">
+<div class="flap"></div>
+<div class="letter">
+<p>Desde que llegaste a mi vida todo brilla más ✨</p>
+<p>Siempre juntos, siempre nosotros 💕</p>
+</div>
+</div>
+</div>
+
+<div class="gallery">
+<img src="foto1.jpg" alt="Nosotros 1">
+<img src="foto2.jpg" alt="Nosotros 2">
+<img src="foto3.jpg" alt="Nosotros 3">
+</div>
+
+<audio controls autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<script>
+function checkPassword(){
+const password=document.getElementById('passwordInput').value
+if(password==='bebita'){
+document.getElementById('loginScreen').classList.add('hidden')
+document.getElementById('mainContent').classList.remove('hidden')
+}else{
+document.getElementById('error').innerText='Contraseña incorrecta ❤️'
+}
+}
+
+function openLetter(el){el.classList.toggle('open')}
+
+for(let i=0;i<150;i++){
+let star=document.createElement('div')
+star.classList.add('star')
+star.style.top=Math.random()*100+'%'
+star.style.left=Math.random()*100+'%'
+star.style.animationDuration=(1+Math.random()*3)+'s'
+document.getElementById('stars').appendChild(star)
+}
+
+function createHeart(){
+const heart=document.createElement('div')
+heart.classList.add('heart')
+heart.innerHTML='❤️'
+heart.style.left=Math.random()*100+'vw'
+heart.style.animationDuration=(4+Math.random()*4)+'s'
+document.body.appendChild(heart)
+setTimeout(()=>heart.remove(),8000)
+}
+setInterval(createHeart,400)
+</script>
+
+</body>
+</html>
